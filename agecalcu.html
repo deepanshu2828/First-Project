@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        function abc(){
+            let cd=Number(document.getElementById("cd_id").value);
+            let cm=Number(document.getElementById("cm_id").value);
+            let cy=Number(document.getElementById("cy_id").value);
+
+            let od=Number(document.getElementById("od_id").value);
+            let om=Number(document.getElementById("om_id").value);
+            let oy=Number(document.getElementById("oy_id").value);
+
+            console.log(cd);
+            console.log(cm);
+            console.log(cy);
+
+            console.log(od);
+            console.log(om);
+            console.log(oy);
+            
+            
+
+
+
+            
+            let yy,mm,dd,rd,rm,tyears,tmonth,tdays,thour,tminute,tsecond;
+
+            if(cd<od){
+                cd=cd+30;
+                cm=cm-1;
+                dd=cd-od;
+            }
+            else{
+                dd=cd-od;
+            }
+            if(cm<om){
+                cm=cm+12;
+                cy=cy-1;
+                mm=cm-om;
+            }
+            else{
+                mm=cm-om;
+            }
+            if(dd>0){
+                rm=11-mm;
+                rd=30-dd;
+            }
+            else{
+                rm=12-mm;
+                rd=0;
+            }
+            yy=cy-oy;
+            
+            tyears=yy;
+            tmonth=(yy*12)+mm;
+            tdays=(yy*365)+(mm*30)+dd;
+            thour=tdays*24;
+            tminute=thour*60;
+            tsecond=tminute*60;
+
+             
+            document.getElementById("year").innerHTML=yy;
+            document.getElementById("month").innerHTML=mm;
+            document.getElementById("days").innerHTML=dd;
+            document.getElementById("r_month").innerHTML=rm;
+            document.getElementById("r_days").innerHTML=rd;
+            document.getElementById("t_years").innerHTML=tyears;
+            document.getElementById("t_month").innerHTML=tmonth;
+            document.getElementById("t_days").innerHTML=tdays;
+            document.getElementById("t_hour").innerHTML=thour;
+            document.getElementById("t_minute").innerHTML=tminute;
+            document.getElementById("t_second").innerHTML=tsecond;
+        }
+    </script>
+
+    <style>
+
+        .heading{
+            font-size: 24px;
+            color: black;
+            background-color: wheat;
+            height: 30px;
+            width: 350px;
+            border: 2px solid black;
+            border-radius: 20px;
+            font: bold;
+        }
+
+        .today{color:black;
+            background-color: wheat;
+            height: 30px;
+            width: 350px;
+            font-size: 20px;
+            border-radius: 20px;
+        }
+
+        .birth{
+            color: black;
+            background-color: wheat;
+            height: 30px;
+            width: 350px;
+            font-size:20px ;
+            border-radius: 20px;
+        }
+        .button{
+            background-color: gray;
+            height: 30px;
+            width: 100px;
+            font: bold;
+        }
+
+        .yourage{
+            background-color: bisque;
+            width: 350px;
+            border-radius: 20px;
+        }
+        .nextbirthday{
+            background-color: bisque;
+            width: 350px;
+            border-radius: 20px;
+        }
+        .timeonearth{
+            background-color: bisque;
+            width: 350px;
+            border-radius: 20px;
+        }
+        .agecalculator{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            flex-direction: column; 
+            margin: auto;
+        }
+        .border{
+            margin: auto;
+            background-color: bisque;
+        }
+        
+
+    </style>
+</head>
+<body>
+    <div class="agecalculator">
+      <div class="border">
+        <p class="heading"> AGE CALCULATOR</p>
+     <div class="today">
+                TODAY DATE:<input type="number" placeholder="dd" min="1" max="31" id="cd_id">
+                <input type="number" placeholder="mm" min="1" max="12" id="cm_id">
+                <input type="number" placeholder="yy" min="1990" max="2025" id="cy_id">
+            <br>    
+    </div>
+                
+    <div class="birth"> 
+                BIRTH DATE:<input type="number" placeholder="dd" min="1" max="31" id="od_id">
+                <input type="number" placeholder="mm" min="1" max="12" id="om_id">
+                <input type="number" placeholder="yy" min="1990" max="2025" id="oy_id">
+            <br> 
+    </div>
+            <button class="button" onclick="abc()">CALCULATE</button>
+
+            <div class="yourage">
+                <h2> YOUR AGE</h2>
+                <p> YEARS: <span id="year">0</span></p>
+                <p> MONTH: <span id="month">0</span></p>
+                <p> DAYS: <span id="days">0</span></p>
+            </div>    
+
+            <div class="nextbirthday">
+                <h2>NEXT BIRTHDAY</h2>
+                <p> REMAINING MONTH:<span id="r_month"></span></p>
+                <p> REMAINING DAYS:<span id="r_days"></span></p>
+            </div>
+
+            <div class="timeonearth">
+                <h2> TIME SPENT ON EARTH</h2>
+                <p> TOTAL YEARS:<span id="t_years"></span></p>
+                <p> TOTAL MONTH:<span id="t_month"></span></p>
+                <p> TOTAL DAYS:<span id="t_days"></span></p>
+                <p> TOTAL HOUR:<span id="t_hour"></span></p>
+                <p> TOTAL MINUTES:<span id="t_minute"></span></p>
+                <p> TOTAL SECOND:<span id="t_second"></span></p>
+            </div>
+            </div>    
+        </div>    
+</body>
+</html>
